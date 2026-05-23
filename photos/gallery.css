@@ -1,0 +1,168 @@
+/* ============================================================
+   Gallery — prototype overlay (remplacer par Muuri en v2)
+   ============================================================ */
+
+/* La navbar doit rester au-dessus des images agrandies au survol (transform crée un stacking context) */
+nav {
+    z-index: 10;
+}
+
+/* --- Sidebar : expansion au survol + marge avec le contenu --- */
+
+#sidebar {
+    min-height: calc(100vh - 50px); /* 50px = hauteur navbar */
+}
+
+#sidebar:hover {
+    width: 180px;
+}
+
+/* Écart permanent entre la sidebar et le contenu principal */
+.container {
+    gap: 1em;
+}
+
+/* Boutons de filtre (injectés par gallery.js) */
+.gallery-filter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: color 0.3s;
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: 100%;
+    padding: 0;
+    color: #818181;
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+.gallery-filter:hover {
+    color: #f1f1f1;
+}
+
+.gallery-filter.active {
+    color: #ffffff;
+    border-left: 3px solid #ccc;
+}
+
+/* Zone icône : 50×50 pour s'aligner sur les <img> existantes de la sidebar */
+.gallery-filter-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+
+/* --- Grille masonry (CSS columns) --- */
+
+#gallery-grid {
+    columns: 3;
+    column-gap: 10px;
+    padding: 1em 1em 1em 0;
+}
+
+/* Responsive — 2 colonnes tablette, 1 mobile */
+@media (max-width: 900px) {
+    #gallery-grid { columns: 2; }
+}
+
+@media (max-width: 600px) {
+    #gallery-grid { columns: 1; }
+}
+
+.gallery-item {
+    break-inside: avoid;       /* empêche une photo d'être coupée entre deux colonnes */
+    margin-bottom: 10px;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Zoom discret au survol */
+.gallery-item:hover img {
+    transform: scale(1.04);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+.gallery-item.hidden {
+    display: none;
+}
+
+
+/* --- Overlay d'agrandissement --- */
+
+#gallery-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.88);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#gallery-overlay.open {
+    display: flex;
+}
+
+#overlay-close {
+    position: absolute;
+    top: 14px;
+    right: 22px;
+    font-size: 38px;
+    line-height: 1;
+    color: #fff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+
+#overlay-close:hover {
+    opacity: 1;
+}
+
+/* Image : aussi grande que possible, contrainte par viewport */
+#overlay-img {
+    max-width: 90vw;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+#overlay-info {
+    margin-top: 14px;
+    display: flex;
+    gap: 20px;
+    color: #bbb;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+#overlay-info span {
+    opacity: 0.9;
+}

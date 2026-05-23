@@ -9,9 +9,10 @@
         <ul class="nav-list">
             <li><a href="<?php echo BASE_URL;?>">Home</a></li>
             <li><a href="<?php echo BASE_URL . "projets/"; ?>">Projets</a></li>
+            <li><a href="<?php echo BASE_URL . "photos/"; ?>">Photos</a></li>
             <li><a href="<?php echo BASE_URL . "rando/"; ?>">Randonées</a></li>
             <li><a href="<?php echo BASE_URL . "activites/"; ?>">Activitées</a></li>
-            <li><a href="<?php echo BASE_URL . "activites/"; ?>">Citations&</a></li>
+            <li><a href="<?php echo BASE_URL . "test/"; ?>">Test</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
 
