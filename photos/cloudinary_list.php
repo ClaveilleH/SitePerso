@@ -1,15 +1,26 @@
 <?php
 /**
  * Proxy serveur vers l'Admin API Cloudinary.
- * Retourne toutes les images du compte (avec leurs tags) en JSON.
- * max_results=500 couvre une galerie perso sans pagination.
+ * - Filtre tous les champs GPS avant d'envoyer la réponse au navigateur.
+ * - Met le résultat en cache fichier (TTL : CACHE_TTL secondes) pour préserver le quota Admin API.
  */
 require_once '../config.php';
 
 header('Content-Type: application/json');
 
+// ── Cache ────────────────────────────────────────────────────────────────────
+// Stocké dans /tmp : jamais accessible depuis le web, aucune création de dossier requise.
+const CACHE_TTL  = 3600; // secondes — ajuste selon la fréquence de tes uploads
+$cacheFile = sys_get_temp_dir() . '/cloudinary_gallery_' . CLOUDINARY_CLOUD_NAME . '.json';
+
+if (file_exists($cacheFile) && (time() - filemtime($cacheFile)) < CACHE_TTL) {
+    readfile($cacheFile);
+    exit;
+}
+
+// ── Appel Admin API ──────────────────────────────────────────────────────────
 $url = sprintf(
-    'https://api.cloudinary.com/v1_1/%s/resources/image?max_results=500&tags=true',
+    'https://api.cloudinary.com/v1_1/%s/resources/image?max_results=500&tags=true&image_metadata=true',
     CLOUDINARY_CLOUD_NAME
 );
 
@@ -30,5 +41,29 @@ if ($curl_err) {
     exit;
 }
 
-http_response_code($http_code);
-echo $body;
+if ($http_code !== 200) {
+    http_response_code($http_code);
+    echo $body;
+    exit;
+}
+
+// ── Filtrage GPS ─────────────────────────────────────────────────────────────
+// On retire tout champ dont la clé commence par "GPS" (insensible à la casse).
+// Les champs sont supprimés de la réponse serveur — ils n'atteignent jamais le navigateur.
+$data = json_decode($body, true);
+foreach ($data['resources'] as &$resource) {
+    if (!empty($resource['image_metadata'])) {
+        $resource['image_metadata'] = array_filter(
+            $resource['image_metadata'],
+            fn($key) => stripos($key, 'GPS') === false,
+            ARRAY_FILTER_USE_KEY
+        );
+    }
+}
+unset($resource); // libère la référence
+$filtered = json_encode($data);
+
+// ── Écriture du cache ────────────────────────────────────────────────────────
+file_put_contents($cacheFile, $filtered, LOCK_EX);
+
+echo $filtered;

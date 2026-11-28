@@ -32,10 +32,12 @@
     <!-- Overlay d'agrandissement — géré par gallery.js -->
     <div id="gallery-overlay">
         <button id="overlay-close" aria-label="Fermer">×</button>
-        <img id="overlay-img" src="" alt="">
-        <div id="overlay-info">
-            <span id="overlay-categories"></span>
-            <span id="overlay-dimensions"></span>
+        <div id="overlay-content">
+            <img id="overlay-img" src="" alt="">
+            <div id="overlay-info">
+                <span id="overlay-categories"></span>
+                <span id="overlay-dimensions"></span>
+            </div>
         </div>
     </div>
 

@@ -27,7 +27,7 @@
                         Étudiant en informatique en première année de master à l’Université Côte d’Azur,
                          je suis passionné de sciences et de nouvelles technologies.
                           J’aime apprendre et maîtriser de nouveaux domaines, quels qu’ils soient,
-                           les expérimenter, en comprendre les mécanismes et progresser chaque jour.
+                           les expérimenter, en comprendre les mécanismes et progresser chaque jour.    
                     </p>
                     <img src="imgs/hugoat.png" alt="Hugoat Logo" id="hugoat-logo">
                 </div>

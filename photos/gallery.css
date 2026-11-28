@@ -144,25 +144,141 @@ nav {
     opacity: 1;
 }
 
-/* Image : aussi grande que possible, contrainte par viewport */
-#overlay-img {
+/* Wrapper image + infos — direction gérée par JS selon l'orientation */
+#overlay-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+/* Portrait : infos à droite */
+#overlay-content.portrait { flex-direction: row; align-items: center; }
+
+#overlay-content.portrait #overlay-img {
+    max-width: 68vw;
+    max-height: 88vh;
+}
+
+/* Paysage : infos en bas */
+#overlay-content.landscape { flex-direction: column; align-items: center; }
+
+#overlay-content.landscape #overlay-img {
     max-width: 90vw;
-    max-height: 82vh;
+    max-height: 72vh;
+}
+
+#overlay-content.landscape #overlay-info {
+    width: min(90vw, 640px);
+}
+
+#overlay-content.landscape .info-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+#overlay-content.landscape .info-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Image */
+#overlay-img {
     width: auto;
     height: auto;
     display: block;
-    border-radius: 4px;
+    border-radius: 6px;
+    flex-shrink: 0;
 }
 
+/* ── Panneau d'infos ───────────────────────────────────────── */
 #overlay-info {
-    margin-top: 14px;
+    background: rgba(15, 15, 15, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 210px;
+    max-width: 260px;
     display: flex;
-    gap: 20px;
-    color: #bbb;
-    font-size: 14px;
+    flex-direction: column;
+    gap: 16px;
     font-family: Arial, sans-serif;
+    flex-shrink: 0;
 }
 
-#overlay-info span {
-    opacity: 0.9;
+/* Tags catégorie */
+.info-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
+
+.info-tag {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 3px 11px;
+    font-size: 11px;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+/* Appareil photo + objectif */
+.info-section { display: flex; flex-direction: column; gap: 3px; }
+
+.info-camera {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.info-lens {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Grille exposition */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.info-cell {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.info-cell-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+}
+
+.info-cell-label {
+    font-size: 9px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Pied du panneau : dimensions + date */
+.info-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-dims { font-size: 12px; color: #666; }
+.info-date { font-size: 12px; color: #555; }
