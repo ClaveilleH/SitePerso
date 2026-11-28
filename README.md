@@ -1,7 +1,4 @@
-**Mon site web**
-aa
+# SitePerso
 
-ajouter pts interets comme role discord (privé ou non)
-creatoin activitées
-
-qd on arrive sur le panel on a les prichaines un bouton mettre mes dispo ect...
+Site perso minimaliste — nouvelle version.
+L'ancienne version est conservée dans la branche `ancien-site`.
